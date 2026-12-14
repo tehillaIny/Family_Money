@@ -56,7 +56,7 @@ export const searchTransactionsList = (transactions, categories, query) => {
     });
   }
 
-  return filtered.sort((a, b) => {
+  return [...filtered].sort((a, b) => {
     const da = new Date(a.date);
     const db_date = new Date(b.date);
     if (db_date.getTime() !== da.getTime()) return db_date - da;
