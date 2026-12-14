@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { useData } from '@/hooks/useData.jsx';
 
-const TagSelector = ({ value, onChange }) => {
+const TagSelector = ({ value, onChange, compact = false }) => {
   const { transactions } = useData();
   const [allTags, setAllTags] = useState(new Set());
   const [isAdding, setIsAdding] = useState(false);
@@ -45,20 +45,22 @@ const TagSelector = ({ value, onChange }) => {
   const availableTags = Array.from(allTags).filter(tag => !currentTags.includes(tag));
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
+    <div className={compact ? 'space-y-1' : 'space-y-2'}>
+      <div className={`flex flex-wrap items-center ${compact ? 'gap-1' : 'gap-2'}`}>
         {currentTags.map(tag => (
           <span
             key={tag}
-            className="px-2 py-1 text-xs bg-primary/20 text-primary rounded-full flex items-center gap-1"
+            className="flex shrink-0 items-center gap-1 rounded-full bg-primary/20 px-2 py-1 text-xs text-primary"
           >
             {tag}
             <button
+              type="button"
               onClick={() => {
                 const newTags = currentTags.filter(t => t !== tag);
                 onChange(newTags.join(', '));
               }}
-              className="hover:text-primary/80"
+              aria-label={`הסר תגית ${tag}`}
+              className="flex h-6 w-6 items-center justify-center hover:text-primary/80"
             >
               <X className="h-3 w-3" />
             </button>
@@ -66,9 +68,10 @@ const TagSelector = ({ value, onChange }) => {
         ))}
         {!isAdding && (
           <Button
+            type="button"
             variant="ghost"
             size="sm"
-            className="h-6 px-2 text-xs"
+            className={`shrink-0 px-2 text-xs ${compact ? 'h-8' : 'h-6'}`}
             onClick={() => setIsAdding(true)}
           >
             <Plus className="h-3 w-3 mr-1" />
@@ -92,9 +95,10 @@ const TagSelector = ({ value, onChange }) => {
             }}
           />
           <Button
+            type="button"
             variant="ghost"
             size="sm"
-            className="h-8"
+            className="h-8 shrink-0"
             onClick={() => setIsAdding(false)}
           >
             <X className="h-4 w-4" />
@@ -103,13 +107,14 @@ const TagSelector = ({ value, onChange }) => {
       )}
 
       {!isAdding && availableTags.length > 0 && (
-        <div className="flex flex-wrap gap-1 mt-2">
+        <div className={`mt-1 flex flex-wrap ${compact ? 'gap-1' : 'gap-2'}`}>
           {availableTags.map(tag => (
             <Button
               key={tag}
+              type="button"
               variant="outline"
               size="sm"
-              className="h-6 px-2 text-xs"
+              className={`shrink-0 px-2 text-xs ${compact ? 'h-8' : 'h-6'}`}
               onClick={() => handleAddTag(tag)}
             >
               {tag}

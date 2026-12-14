@@ -18,11 +18,11 @@ import { format, subDays } from 'date-fns';
 import { he } from 'date-fns/locale';
 import TagSelector from '@/components/shared/TagSelector';
 
-const NumpadButton = ({ value, onClick, className = '', isLarge = false }) => (
+const NumpadButton = ({ value, onClick, className = '' }) => (
   <Button
     type="button"
     variant="outline"
-    className={`text-2xl h-16 sm:h-20 rounded-lg shadow-sm active:bg-primary/20 ${className} ${isLarge ? 'col-span-2' : ''}`}
+    className={`text-xl h-[clamp(2.75rem,7dvh,3.25rem)] rounded-lg shadow-sm active:bg-primary/20 ${className}`}
     onClick={() => onClick(value)}
   >
     {value}
@@ -165,8 +165,8 @@ const AddTransactionMobilePage = () => {
     const gridCategories = categories.filter(cat => gridType === 'income' ? cat.type === 'income' : cat.type !== 'income' || !cat.type);
     
     return (
-      <div className="flex flex-col h-full max-h-screen p-4 sm:p-6 bg-background" dir="rtl">
-        <div className="flex items-center justify-between mb-6 pt-2">
+      <div className="flex h-full min-h-0 flex-col p-3 sm:p-6 bg-background" dir="rtl">
+        <div className="flex shrink-0 items-center justify-between mb-4 pt-1">
           <div className="w-10"></div> 
           <h1 className="text-xl font-semibold">בחירת קטגוריה</h1>
           <Button variant="ghost" size="icon" onClick={handleBackClick}>
@@ -191,7 +191,7 @@ const AddTransactionMobilePage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 overflow-y-auto pb-6">
+        <div className="grid min-h-0 flex-1 grid-cols-3 gap-4 overflow-y-auto pb-6">
           {gridCategories.map(cat => {
             const Icon = getIconComponent(cat.iconName) || DollarSign;
             return (
@@ -213,8 +213,8 @@ const AddTransactionMobilePage = () => {
   }
 
   return (
-    <div className="flex flex-col h-full max-h-screen p-4 sm:p-6 bg-background" dir="rtl">
-      <div className="flex items-center justify-between mb-4 pt-2">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))]" dir="rtl">
+      <div className="flex shrink-0 items-center justify-between mb-2">
         <div className="w-10"></div>
         <h1 className="text-xl font-semibold">
           {transactionToEdit ? 'עריכת עסקה' : (transactionToDuplicate ? 'שכפול עסקה' : 'הוספת עסקה חדשה')}
@@ -229,9 +229,9 @@ const AddTransactionMobilePage = () => {
         </div>
       </div>
 
-      <div className="overflow-y-auto flex-grow space-y-4 pb-4">
-        <div className="p-4 bg-muted rounded-lg text-center">
-          <span className={`text-4xl font-bold ${type === 'expense' ? 'text-red-500' : 'text-green-500'}`}>
+      <div className="grid min-h-0 flex-1 grid-cols-1 content-between gap-y-1.5 overflow-x-hidden overflow-y-auto pb-1">
+        <div className="shrink-0 rounded-lg bg-muted p-2 text-center">
+          <span className={`text-3xl font-bold ${type === 'expense' ? 'text-red-500' : 'text-green-500'}`}>
             {parseFloat(amountStr).toLocaleString('he-IL', {
               style: 'currency',
               currency: 'ILS',
@@ -240,10 +240,10 @@ const AddTransactionMobilePage = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid shrink-0 grid-cols-2 gap-2">
           <Popover open={datePopoverOpen} onOpenChange={setDatePopoverOpen}>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="w-full justify-start text-left font-normal h-12" onClick={() => setDatePopoverOpen(true)}>
+              <Button variant="outline" className="h-11 w-full justify-start text-left font-normal" onClick={() => setDatePopoverOpen(true)}>
                 <CalendarDays className="ml-2 h-5 w-5 opacity-70" />
                 {selectedDate ? format(selectedDate, 'PPP', { locale: he }) : 'בחר תאריך'}
               </Button>
@@ -278,7 +278,7 @@ const AddTransactionMobilePage = () => {
           </Popover>
 
           <Select value={type} onValueChange={(newType) => { setType(newType); setSelectedCategoryId(''); }}>
-            <SelectTrigger className="h-12">
+            <SelectTrigger className="h-11">
               <Type className="ml-2 h-5 w-5 opacity-70" />
               <SelectValue placeholder="סוג עסקה" />
             </SelectTrigger>
@@ -290,7 +290,7 @@ const AddTransactionMobilePage = () => {
         </div>
 
         <Select value={selectedCategoryId} onValueChange={setSelectedCategoryId}>
-          <SelectTrigger className="h-12 w-full">
+          <SelectTrigger className="h-11 w-full">
             <Tag className="ml-2 h-5 w-5 opacity-70" />
             <SelectValue placeholder={currentCategoryName} />
           </SelectTrigger>
@@ -315,21 +315,22 @@ const AddTransactionMobilePage = () => {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="תיאור (אופציונלי)"
-          className="h-12"
+          className="h-11"
         />
 
-        <div className="relative">
+        <div className="relative shrink-0">
           <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <div className="pl-10">
             <TagSelector
               value={tagsStr}
               onChange={setTagsStr}
+              compact
             />
           </div>
         </div>
 
-        <div className="space-y-2">
-          <label className="flex items-center gap-2">
+        <div className="shrink-0 space-y-2">
+          <label className="flex min-h-8 items-center gap-2 text-sm">
             <input type="checkbox" checked={isRecurring} onChange={() => setIsRecurring(!isRecurring)} />
             <Repeat className="h-5 w-5" /> עסקה מתוזמנת
           </label>
@@ -402,7 +403,7 @@ const AddTransactionMobilePage = () => {
           )}
         </div>
 
-        <div className="grid grid-cols-3 gap-2 mt-4">
+        <div className="grid shrink-0 grid-cols-3 gap-1.5">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
             <NumpadButton key={num} value={String(num)} onClick={handleNumpadInput} />
           ))}
@@ -410,7 +411,7 @@ const AddTransactionMobilePage = () => {
           <NumpadButton value="0" onClick={handleNumpadInput} />
           <Button
             variant="outline"
-            className="text-2xl h-16 sm:h-20 rounded-lg shadow-sm active:bg-primary/20"
+            className="text-xl h-[clamp(2.75rem,7dvh,3.25rem)] rounded-lg shadow-sm active:bg-primary/20"
             onClick={() => setAmountStr(amountStr.length > 1 ? amountStr.slice(0, -1) : '0')}
           >
             <X />

@@ -84,7 +84,7 @@ const DashboardPage = () => {
       <Header />
       <motion.div
         initial="hidden" animate="visible" variants={containerVariants}
-        className="flex flex-col items-center space-y-4 pb-24 relative overflow-hidden min-h-[85vh]"
+        className="flex flex-col items-center space-y-4 relative overflow-hidden"
       >
         <div className="z-10 w-full flex justify-center mt-2">
              <MonthNavigator />
